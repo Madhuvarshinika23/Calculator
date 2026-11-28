@@ -1,0 +1,127 @@
+:root {
+  --bg: #e9ecef;
+  --body: #f8f9fa;
+  --screen: #1f2933;
+  --screen-text: #f1f5f9;
+  --screen-sub: #94a3b8;
+  --key: #ffffff;
+  --key-text: #1f2933;
+  --key-shadow: #c9ced4;
+  --op: #dbe4ee;
+  --op-text: #1d4e89;
+  --clear: #f3d9d4;
+  --clear-text: #a33a2a;
+  --equals: #1d4e89;
+  --equals-text: #ffffff;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #14181d;
+    --body: #1c2229;
+    --screen: #0e1216;
+    --screen-text: #f1f5f9;
+    --screen-sub: #7b8794;
+    --key: #2a323b;
+    --key-text: #e8edf2;
+    --key-shadow: #12161a;
+    --op: #33404d;
+    --op-text: #9cc4f0;
+    --clear: #4a2e2a;
+    --clear-text: #f0a99d;
+    --equals: #4a8fd9;
+    --equals-text: #0e1216;
+  }
+}
+
+* { box-sizing: border-box; margin: 0; }
+
+html, body { height: 100%; }
+
+body {
+  background: var(--bg);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.calc {
+  width: 100%;
+  max-width: 340px;
+  background: var(--body);
+  border-radius: 20px;
+  padding: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .18);
+}
+
+.screen {
+  background: var(--screen);
+  border-radius: 12px;
+  padding: 14px 16px;
+  height: 104px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-end;
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+
+.expr {
+  color: var(--screen-sub);
+  font-size: 1rem;
+  min-height: 1.4em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.value {
+  color: var(--screen-text);
+  font-size: 2.4rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.keys {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+button {
+  font: inherit;
+  font-size: 1.25rem;
+  font-weight: 500;
+  height: 58px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--key);
+  color: var(--key-text);
+  box-shadow: 0 3px 0 var(--key-shadow);
+  cursor: pointer;
+  transition: transform .06s, box-shadow .06s;
+}
+
+button:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--key-shadow);
+}
+
+button:focus-visible {
+  outline: 3px solid var(--equals);
+  outline-offset: 2px;
+}
+
+.op    { background: var(--op); color: var(--op-text); }
+.clear { background: var(--clear); color: var(--clear-text); }
+.eq    { background: var(--equals); color: var(--equals-text); grid-row: span 2; height: auto; }
+.zero  { grid-column: span 2; }
+
+@media (prefers-reduced-motion: reduce) {
+  button { transition: none; }
+}
